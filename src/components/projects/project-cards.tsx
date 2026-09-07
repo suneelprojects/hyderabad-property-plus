@@ -325,9 +325,9 @@ export function ProjectCard({
         </div>
 
         {locTitle ? (
-          <div className="pointer-events-none absolute right-4 top-4 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[color:var(--navy)]">
-            <MapPin className="h-3 w-3 text-[color:var(--gold-2)]" />
-            {locTitle}
+          <div className="pointer-events-none absolute left-4 top-[3.5rem] inline-flex max-w-[calc(100%-2rem)] items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[color:var(--navy)]">
+            <MapPin className="h-3 w-3 shrink-0 text-[color:var(--gold-2)]" />
+            <span className="truncate">{locTitle}</span>
           </div>
         ) : null}
 
