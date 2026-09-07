@@ -322,13 +322,6 @@ export function ProjectCard({
             <Crown className="h-2.5 w-2.5" />
             Luxury
           </span>
-          {status ? (
-            <span
-              className={`inline-flex rounded-full px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] backdrop-blur-sm ${status.className}`}
-            >
-              {status.label}
-            </span>
-          ) : null}
         </div>
 
         {locTitle ? (
@@ -355,6 +348,16 @@ export function ProjectCard({
           <p className="line-clamp-2 text-[13px] leading-relaxed text-muted-foreground">
             {decodeEntities(project.excerpt)}
           </p>
+        ) : null}
+
+        {status ? (
+          <div>
+            <span
+              className={`inline-flex rounded-full px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] ${status.className}`}
+            >
+              {status.label}
+            </span>
+          </div>
         ) : null}
 
         {/* Compact pricing row: Starting / Config / Possession */}
