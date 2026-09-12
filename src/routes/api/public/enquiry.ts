@@ -5,8 +5,8 @@ import { createFileRoute } from "@tanstack/react-router";
  *
  * The browser cannot POST there directly because WordPress does not send
  * CORS headers. This route:
- *   1. Scrapes the current `window.HRC` bootstrap from the WP homepage to
- *      obtain a fresh `nonce` and the `ajaxUrl`.
+ *   1. Gets a fresh `nonce` and the `ajaxUrl` from the public HRC REST
+ *      bootstrap endpoint. This avoids depending on WordPress page rendering.
  *   2. Forwards the submitted form fields as FormData with `action` +
  *      `nonce` set, exactly like the WordPress frontend does.
  *   3. Relays the JSON response back to the client unchanged.
@@ -14,7 +14,9 @@ import { createFileRoute } from "@tanstack/react-router";
  * No new storage or business logic — WordPress remains the source of truth.
  */
 
-const WP_HOME = "https://cms.hyderabadrealtychoices.com/";
+const WP_REFERER = "https://cms.hyderabadrealtychoices.com/";
+const WP_ENQUIRY_BOOTSTRAP =
+  "https://cms.hyderabadrealtychoices.com/wp-json/hrc/v1/enquiry-bootstrap";
 
 type HrcBootstrap = { ajaxUrl: string; nonce: string };
 
@@ -24,18 +26,16 @@ const CACHE_MS = 5 * 60_000;
 async function getBootstrap(): Promise<HrcBootstrap> {
   if (cached && Date.now() - cached.at < CACHE_MS) return cached.data;
 
-  const res = await fetch(WP_HOME, {
-    headers: { "User-Agent": "Mozilla/5.0 HRC-Headless" },
+  const res = await fetch(WP_ENQUIRY_BOOTSTRAP, {
+    headers: {
+      accept: "application/json",
+      "User-Agent": "Mozilla/5.0 HRC-Headless",
+    },
   });
-  if (!res.ok) throw new Error(`WP home fetch failed: ${res.status}`);
-  const html = await res.text();
-
-  const match = html.match(/HRC\s*=\s*(\{[\s\S]*?\});/);
-  if (!match) throw new Error("window.HRC bootstrap not found on WP home");
-
-  const parsed = JSON.parse(match[1]) as Partial<HrcBootstrap>;
+  if (!res.ok) throw new Error(`WP bootstrap fetch failed: ${res.status}`);
+  const parsed = (await res.json()) as Partial<HrcBootstrap>;
   if (!parsed.ajaxUrl || !parsed.nonce) {
-    throw new Error("window.HRC missing ajaxUrl/nonce");
+    throw new Error("WP bootstrap missing ajaxUrl/nonce");
   }
   const data: HrcBootstrap = {
     ajaxUrl: parsed.ajaxUrl,
@@ -104,15 +104,14 @@ export const Route = createFileRoute("/api/public/enquiry")({
         }
         if (!form.get("source")) form.set("source", "headless-web");
 
-
         const wpRes = await fetch(bootstrap.ajaxUrl, {
           method: "POST",
           headers: {
             "content-type": "application/x-www-form-urlencoded",
             accept: "application/json, */*",
             "user-agent": "Mozilla/5.0 HRC-Headless",
-            referer: WP_HOME,
-            origin: WP_HOME.replace(/\/$/, ""),
+            referer: WP_REFERER,
+            origin: WP_REFERER.replace(/\/$/, ""),
           },
           body: form.toString(),
         });
@@ -131,8 +130,8 @@ export const Route = createFileRoute("/api/public/enquiry")({
                 "content-type": "application/x-www-form-urlencoded",
                 accept: "application/json, */*",
                 "user-agent": "Mozilla/5.0 HRC-Headless",
-                referer: WP_HOME,
-                origin: WP_HOME.replace(/\/$/, ""),
+                referer: WP_REFERER,
+                origin: WP_REFERER.replace(/\/$/, ""),
               },
               body: form.toString(),
             });
