@@ -41,7 +41,7 @@ export function Footer() {
   const featured = (projects ?? []).slice(0, 4);
 
   return (
-    <footer className="mt-auto bg-[color:var(--navy)] text-white/85">
+    <footer className="mt-auto bg-[color:var(--navy)] text-white">
       <Container>
         {/* Brand + address row */}
         <div className="border-b border-white/10 py-10">
@@ -58,11 +58,11 @@ export function Footer() {
               </span>
             </span>
           </Link>
-          <p className="max-w-xl text-sm leading-relaxed text-white/70">
+          <p className="max-w-xl text-sm leading-relaxed text-white">
             Connecting buyers with verified residential projects across
             Hyderabad through trust, transparency, and expert guidance.
           </p>
-          <p className="mt-4 flex items-start gap-2 text-sm text-white/80">
+          <p className="mt-4 flex items-start gap-2 text-sm text-white">
             <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--gold)]" />
             <span>{address}</span>
           </p>
@@ -79,7 +79,7 @@ export function Footer() {
                 <li key={l.to}>
                   <Link
                     to={l.to}
-                    className="text-white/70 transition-colors hover:text-[color:var(--gold)]"
+                    className="text-white transition-colors hover:text-[color:var(--gold)]"
                   >
                     {l.label}
                   </Link>
@@ -99,7 +99,7 @@ export function Footer() {
                   <Link
                     to="/locations/$slug"
                     params={{ slug: loc.slug }}
-                    className="text-white/70 transition-colors hover:text-[color:var(--gold)]"
+                    className="text-white transition-colors hover:text-[color:var(--gold)]"
                   >
                     {loc.title}
                   </Link>
@@ -119,7 +119,7 @@ export function Footer() {
                   <Link
                     to="/projects/$slug"
                     params={{ slug: p.slug }}
-                    className="text-white/70 transition-colors hover:text-[color:var(--gold)]"
+                    className="text-white transition-colors hover:text-[color:var(--gold)]"
                   >
                     {p.title}
                   </Link>
@@ -147,7 +147,7 @@ export function Footer() {
                 <li>
                   <a
                     href={SALES_PHONE_TEL}
-                    className="flex items-center gap-3 text-white/80 hover:text-[color:var(--gold)]"
+                    className="flex items-center gap-3 text-white hover:text-[color:var(--gold)]"
                   >
                     <Phone className="h-4 w-4 text-[color:var(--gold)]" />
                     {SALES_PHONE_DISPLAY}
@@ -158,7 +158,7 @@ export function Footer() {
                 <li>
                   <a
                     href={CONTACT_EMAIL_HREF}
-                    className="flex items-center gap-3 text-white/80 hover:text-[color:var(--gold)]"
+                    className="flex items-center gap-3 text-white hover:text-[color:var(--gold)]"
                   >
                     <Mail className="h-4 w-4 text-[color:var(--gold)]" />
                     {CONTACT_EMAIL}
@@ -166,7 +166,7 @@ export function Footer() {
                 </li>
               ) : null}
               {meta?.address ? (
-                <li className="flex items-start gap-3 text-white/80">
+                <li className="flex items-start gap-3 text-white">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--gold)]" />
                   <span>{meta.address}</span>
                 </li>
@@ -203,10 +203,10 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col items-start justify-between gap-3 border-t border-white/10 py-6 text-xs text-white/60 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-3 border-t border-white/10 py-6 text-xs text-white sm:flex-row sm:items-center">
           <p>© {year} Hyderabad Realty Choices. All rights reserved.</p>
           <p>
-            <span className="text-white/50">Made with care in Hyderabad</span>
+            <span className="text-white">Made with care in Hyderabad</span>
           </p>
         </div>
       </Container>
@@ -229,7 +229,7 @@ function SocialLink({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white/80 transition-colors hover:border-[color:var(--gold)] hover:bg-[color:var(--gold)] hover:text-[color:var(--navy)]"
+      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white transition-colors hover:border-[color:var(--gold)] hover:bg-[color:var(--gold)] hover:text-[color:var(--navy)]"
     >
       {children}
     </a>
