@@ -32,6 +32,8 @@ export const Route = createFileRoute("/about")({
           "Hyderabad Realty Choices connects discerning buyers with the city's most trusted residential developments through transparency, insight and personal service.",
       },
       { property: "og:title", content: "About — Hyderabad Realty Choices" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       {
         property: "og:description",
         content:

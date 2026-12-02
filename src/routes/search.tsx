@@ -36,6 +36,8 @@ export const Route = createFileRoute("/search")({
   head: () => ({
     meta: [
       { title: "Search Properties — Hyderabad Realty Choices" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       {
         name: "description",
         content:

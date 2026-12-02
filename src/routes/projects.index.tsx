@@ -42,6 +42,8 @@ export const Route = createFileRoute("/projects/")({
           "Explore premium residential projects across Hyderabad — filter by location, BHK, budget and status.",
       },
       { property: "og:title", content: "Projects — Hyderabad Realty Choices" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       {
         property: "og:description",
         content:

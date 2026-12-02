@@ -10,7 +10,7 @@ export default defineMcp({
   title: "Realty Choices Refined",
   version: "0.1.0",
   auth: auth.oauth.issuer({
-    issuer: `https://${import.meta.env['VITE_SUPABASE_PROJECT_ID'] ?? "project-ref-unset"}.supabase.co/auth/v1`,
+    issuer: `https://${import.meta.env["VITE_SUPABASE_PROJECT_ID"] ?? "project-ref-unset"}.supabase.co/auth/v1`,
     acceptedAudiences: "authenticated",
     requireOAuthClientClaim: true,
   }),

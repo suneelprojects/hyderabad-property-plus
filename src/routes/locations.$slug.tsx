@@ -56,6 +56,8 @@ export const Route = createFileRoute("/locations/$slug")({
           loaderData?.description ||
           "Explore premium residential projects in this Hyderabad micro-market.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   notFoundComponent: () => (
@@ -77,7 +79,7 @@ export const Route = createFileRoute("/locations/$slug")({
     <Container className="py-24">
       <ErrorState
         title="Couldn't load location"
-        description={error.message}
+        description={error instanceof Error ? error.message : "Could not load location. Please try again."}
         action={
           <Button onClick={reset} variant="outline">
             Retry

@@ -98,6 +98,9 @@ export const Route = createFileRoute("/projects/$slug")({
             "Explore project details, floor plans, live inventory, amenities and pricing.",
         },
         { property: "og:title", content: title },
+        { property: "og:description", content: "Explore project details, floor plans, live inventory, amenities and pricing." },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
       ],
     };
   },
@@ -107,7 +110,7 @@ export const Route = createFileRoute("/projects/$slug")({
       <Container className="py-16">
         <ErrorState
           title="Could not load project"
-          description={error.message}
+          description={error instanceof Error ? error.message : "Could not load project. Please try again."}
         />
       </Container>
     </div>

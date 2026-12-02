@@ -23,6 +23,8 @@ export const Route = createFileRoute("/locations/")({
           "Explore every premium micro-market in Hyderabad — from the Financial District to Kokapet, Gachibowli, Kondapur, Nallagandla and Tellapur.",
       },
       { property: "og:title", content: "Locations — Hyderabad Realty Choices" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       {
         property: "og:description",
         content:

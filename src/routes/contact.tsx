@@ -29,6 +29,8 @@ export const Route = createFileRoute("/contact")({
           "Speak with a senior advisor at Hyderabad Realty Choices. Call, WhatsApp, email or visit our office in Hyderabad.",
       },
       { property: "og:title", content: "Contact — Hyderabad Realty Choices" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       {
         property: "og:description",
         content:
