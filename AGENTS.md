@@ -12,3 +12,5 @@
 - Agent tools require issuer-verified OAuth tokens with the client claim; ordinary app sessions must not authorize external agents.
 - Keep agent sign-in and consent separate from public property browsing; WordPress remains the source for property and enquiry data.
 - Validate sign-in return paths once as same-origin paths and preserve authorization parameters so external redirects cannot be injected.
+
+- Google Ads tag loads once from __root.tsx head() scripts with a window guard; why: head scripts re-run on client navigation and would duplicate config.

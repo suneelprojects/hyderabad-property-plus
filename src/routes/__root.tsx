@@ -123,6 +123,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap",
       },
     ],
+    scripts: [
+      // Google Ads base tag (global, loaded once in the document head).
+      { src: "https://www.googletagmanager.com/gtag/js?id=AW-18456839080", async: true },
+      {
+        children:
+          "if(!window.__hrcGtagInit){window.__hrcGtagInit=true;window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','AW-18456839080');}",
+      },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
