@@ -8,3 +8,7 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Agent tools require issuer-verified OAuth tokens with the client claim; ordinary app sessions must not authorize external agents.
+- Keep agent sign-in and consent separate from public property browsing; WordPress remains the source for property and enquiry data.
+- Validate sign-in return paths once as same-origin paths and preserve authorization parameters so external redirects cannot be injected.
